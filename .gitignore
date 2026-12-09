@@ -1,0 +1,45 @@
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+.pypirc
+secrets/
+vault/
+inventory.ini
+
+# Python, tooling and editors
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+build/
+dist/
+*.egg-info/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated outputs, model weights and data
+*.log
+!examples/events.log
+models/
+datasets/
+artifacts/
+reports/
+*.parquet
+*.onnx
+*.pkl
+*.pt
+*.bin
+*.safetensors
+*.joblib
+*.tar

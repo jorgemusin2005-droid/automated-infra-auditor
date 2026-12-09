@@ -1,0 +1,31 @@
+---
+- name: Restrict kernel log access on authorized Linux hosts
+  hosts: audit_targets
+  gather_facts: true
+  become: true
+  tasks:
+    - name: Require Linux
+      ansible.builtin.assert:
+        that: ansible_facts.system == 'Linux'
+
+    - name: Persist dmesg restriction
+      ansible.builtin.copy:
+        dest: /etc/sysctl.d/99-infra-auditor.conf
+        content: "kernel.dmesg_restrict = 1\n"
+        owner: root
+        group: root
+        mode: '0644'
+        backup: true
+
+    - name: Read current dmesg restriction
+      ansible.builtin.command: [sysctl, -n, kernel.dmesg_restrict]
+      check_mode: false
+      changed_when: false
+      register: current_dmesg
+
+    - name: Apply dmesg restriction
+      ansible.builtin.command: [sysctl, -w, kernel.dmesg_restrict=1]
+      changed_when: true
+      when:
+        - not ansible_check_mode
+        - current_dmesg.stdout | trim != '1'

@@ -1,0 +1,1 @@
+{"sysctl":{"kernel.randomize_va_space":"2","kernel.dmesg_restrict":"0","fs.suid_dumpable":"0"},"containers":[{"HostConfig":{"Privileged":false,"ReadonlyRootfs":true},"Config":{"User":"65532:65532"}}]}
