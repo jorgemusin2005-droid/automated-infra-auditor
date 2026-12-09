@@ -28,6 +28,7 @@ jobs:
         run: |
           docker compose config --quiet
           docker build --pull --tag portfolio:ci .
+          docker run --rm --network none --read-only -v "$PWD/tests:/app/tests:ro" --entrypoint /usr/bin/python portfolio:ci -B -m unittest discover -s tests -v
           docker save portfolio:ci -o "$RUNNER_TEMP/portfolio.tar"
       - name: Scan source and image
         run: |
