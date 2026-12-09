@@ -1,6 +1,7 @@
 # automated-infra-auditor
 
 [![DevSecOps](https://github.com/jorgemusin2005-droid/automated-infra-auditor/actions/workflows/devsecops.yml/badge.svg)](https://github.com/jorgemusin2005-droid/automated-infra-auditor/actions/workflows/devsecops.yml)
+[![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-blue.svg)](https://github.com/jorgemusin2005-droid/automated-infra-auditor/releases/tag/v1.0.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Una auditoría repetible necesita evidencia trazable y remediaciones acotadas. La CLI evalúa seis controles en la muestra Linux y Docker, produce JSON o Markdown y ofrece un playbook Ansible para restringir el acceso a los mensajes del kernel.
@@ -13,6 +14,15 @@ flowchart LR
     D --> E["Ansible check mode"]
     E --> F["Aplicación y nueva auditoría"]
 ```
+
+## Imagen publicada en GHCR
+
+```bash
+docker pull ghcr.io/jorgemusin2005-droid/automated-infra-auditor:v1.0.0
+docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges ghcr.io/jorgemusin2005-droid/automated-infra-auditor:v1.0.0 --format markdown
+```
+
+Genera un informe Markdown de la muestra. Sale con código `1` porque detecta un incumplimiento entre seis controles. [Paquete en GHCR](https://github.com/jorgemusin2005-droid/automated-infra-auditor/pkgs/container/automated-infra-auditor)
 
 ## Arranque rápido
 
