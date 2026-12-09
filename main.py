@@ -33,7 +33,7 @@ class Finding:
 
 
 def check(target: str, control: str, condition: bool | None) -> Finding:
-    status = "unknown" if condition is None else "pass" if condition else "fail"
+    status: Status = "unknown" if condition is None else "pass" if condition else "fail"
     return Finding(target, control, status)
 
 
@@ -54,12 +54,12 @@ def report(evidence: object) -> list[Finding]:
         if not isinstance(host, dict) or not isinstance(config, dict):
             raise ValueError("expected docker inspect HostConfig and Config")
         target = f"container-{index}"
-        for key, expected, control in (
+        for key, expected_flag, control in (
             ("Privileged", False, "Privileged mode disabled"),
             ("ReadonlyRootfs", True, "Read-only root filesystem"),
         ):
-            value = host.get(key)
-            findings.append(check(target, control, value == expected if type(value) is bool else None))
+            flag = host.get(key)
+            findings.append(check(target, control, flag == expected_flag if type(flag) is bool else None))
         user = config.get("User")
         principal = user.split(":", 1)[0] if isinstance(user, str) else None
         nonroot: bool | None
